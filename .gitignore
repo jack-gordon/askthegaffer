@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+backend/uploads/
+backend/results/
+backend/upload_ready.jpg
+.hallmark/
+dist-demo/

@@ -1,0 +1,30 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  color-scheme: dark;
+  /* Taken from the mockup "Final, Colour A + Geist": near-neutral blacks, one accent that follows the preset. */
+  --color-paper: oklch(20.5% 0.002 260);      /* page and top bar, #171717 */
+  --color-paper-2: oklch(22.6% 0.002 260);    /* panels, #1c1c1c */
+  --color-paper-3: oklch(19.4% 0.002 260);    /* the segmented track, #151515 */
+  --color-paper-4: oklch(27.5% 0.002 260);    /* labels on the picture, #2a2a2a */
+  --color-knob: oklch(16% 0.002 260);
+  --color-ink: oklch(96% 0.002 260); --color-ink-2: oklch(86% 0.003 260); --color-muted: oklch(66% 0.004 260);
+  --color-rule: oklch(27% 0.002 260); --color-rule-2: oklch(35% 0.003 260);
+  --color-scrim: oklch(14% 0.002 260 / 0.62);
+  --color-error: oklch(72% 0.15 27);
+  --color-accent: oklch(77.5% 0.13 72); --color-accent-ink: oklch(19% 0.02 72); --color-focus: oklch(82% 0.12 72);
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --radius-card: 4px; --radius-control: 3px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.01em;
+}
+
+/* The accent follows the selected preset (the mockup's three swatches). */
+[data-light="golden_hour"] { --color-accent: oklch(77.5% 0.13 72); --color-accent-ink: oklch(19% 0.02 72); --color-focus: oklch(82% 0.12 72); }
+[data-light="overcast"] { --color-accent: oklch(76.5% 0.022 245); --color-accent-ink: oklch(19% 0.01 245); --color-focus: oklch(82% 0.03 245); }
+[data-light="tungsten_blackout"] { --color-accent: oklch(66.5% 0.155 50); --color-accent-ink: oklch(16% 0.02 50); --color-focus: oklch(74% 0.14 50); }

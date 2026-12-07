@@ -1,0 +1,20 @@
+{
+  "preserve": "Keep the exact space, architecture, furniture, materials, windows and camera angle unchanged; only change the lighting.",
+  "presets": {
+    "golden_hour": {
+      "label": "Golden Hour",
+      "seed": 0,
+      "lighting": "Relight this space as late-afternoon golden hour. Low, warm sunlight streams in through the windows, and bright patches of light in the shape of the window panes stretch across the floor away from each window, in the direction the light is travelling. The light is amber and directional, catching the edges of nearby surfaces and objects, while areas the sunlight cannot reach fall into soft, cooler shadow. The view through the windows glows bright and warm."
+    },
+    "overcast": {
+      "label": "Overcast",
+      "seed": 0,
+      "lighting": "Relight this space under heavy overcast daylight. Soft, flat, cool-grey light comes through the windows with no direct sun and no hard shadows. The space is noticeably darker and lower in contrast than full daylight, with gentle falloff away from the windows and quiet, muted colours across every surface."
+    },
+    "tungsten_blackout": {
+      "label": "Tungsten Blackout",
+      "seed": 0,
+      "lighting": "Relight this space with the windows blacked out. Flat, matte black boards are fixed tight behind the glass of every window so no daylight enters, and the window frames, glazing bars and anything already in front of the glass stay exactly as they are, clearly visible as pale lines against the flat black and catching the light. All of the light comes from outside the frame, from behind the camera, and it is a warm amber colour. A broad, soft warm light from behind the camera on the left is the brightest, filling the centre of the space with a wide pool of warm light and grazing the textures of the walls. A second soft warm light from behind the camera on the right, nearly as bright, lights the right-hand side of the space, the window wall and the window frames, so the whole space is evenly and clearly lit. The light falls off gently towards the far corners, which stay slightly darker, giving a rich, moody but well-lit interior. Because no daylight enters, bright window reflections disappear from glossy walls, glass and polished floors, which now reflect only the warm light."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "presets": [
+    {
+      "id": "golden_hour",
+      "label": "Golden Hour"
+    },
+    {
+      "id": "overcast",
+      "label": "Overcast"
+    },
+    {
+      "id": "tungsten_blackout",
+      "label": "Tungsten Blackout"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "studio",
+      "name": "Warehouse studio",
+      "original": "studio_original.jpg",
+      "results": {
+        "golden_hour": {
+          "image": "studio_golden_hour.jpg"
+        },
+        "overcast": {
+          "image": "studio_overcast.jpg"
+        },
+        "tungsten_blackout": {
+          "image": "studio_tungsten_blackout.jpg"
+        }
+      }
+    },
+    {
+      "id": "lounge",
+      "name": "Lounge",
+      "original": "lounge_original.jpg",
+      "results": {
+        "golden_hour": {
+          "image": "lounge_golden_hour.jpg"
+        },
+        "overcast": {
+          "image": "lounge_overcast.jpg"
+        },
+        "tungsten_blackout": {
+          "image": "lounge_tungsten_blackout.jpg"
+        }
+      }
+    }
+  ]
+}

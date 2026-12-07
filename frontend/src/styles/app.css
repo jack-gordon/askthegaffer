@@ -1,0 +1,450 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom (the user's mockup, "Final, Colour A + Geist") · idea: "the picture first, one strip of controls under it, the accent is the chosen light" · vibe: "quiet near-black, Geist, square-soft, one warm accent" · redesign: full
+ * paper: oklch(20.5% 0.002 260) · accent: follows the preset, oklch(77.5% 0.13 72) golden, oklch(76.5% 0.022 245) overcast, oklch(66.5% 0.155 50) tungsten · display: Geist (by request) · body: Geist (by request)
+ * nav: a top bar with the file and Replace · signature: the wide stage with the split picture and its pause-mark knob · states: empty, photo, working, result, error
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: S, the layout is the user's mockup taken as found; the accent tracking the chosen preset is the specific part */
+/* Hallmark · dismissed F4 · the busy Light it is the same primary in its working state, not a second filled button */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body { font-size: var(--text-sm); line-height: 1.5; }
+
+.fn {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+
+.fn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 60px;
+  padding-inline: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.fn-bar h1 {
+  max-width: none;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-display);
+}
+
+.fn-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  min-width: 0;
+}
+
+.fn-file__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.fn-link {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.fn-link:hover { color: var(--color-accent); }
+
+#photo-input:focus-visible ~ .fn-drop .fn-link,
+.fn:has(#photo-input:focus-visible) .fn-file .fn-link {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-control);
+}
+
+/* ---------- Stage ---------- */
+
+.fn-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl) 28px;
+}
+
+.fn-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: max(22.5rem, calc(100dvh - 278px));
+  overflow: hidden;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.fn-stage.is-dragging { border-color: var(--color-accent); }
+
+/* The picture keeps its own shape and fills the stage's height; the labels and the knob sit on the picture, not the stage. */
+.frame {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: var(--shape, 1.5);
+  margin: 0;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.compare-after { clip-path: inset(0 0 0 var(--split)); }
+
+.tape {
+  position: absolute;
+  top: var(--space-sm);
+  z-index: var(--z-raised);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-4);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.tape-left { left: var(--space-sm); }
+.tape-right { right: var(--space-sm); }
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% * var(--split-num));
+  z-index: var(--z-raised);
+  width: 2px;
+  translate: -50% 0;
+  background: var(--color-ink);
+  pointer-events: none;
+}
+
+/* The knob: a dark disc with a pause mark, as drawn in the mockup. */
+.compare-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  translate: -50% -50%;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) calc(50% - 4px) 50% / 2px 12px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) calc(50% + 4px) 50% / 2px 12px no-repeat,
+    var(--color-knob);
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.compare:has(.compare-range:focus-visible) .compare-handle { background: var(--color-focus); }
+.compare:has(.compare-range:focus-visible) .compare-handle::after { border-color: var(--color-focus); }
+
+.fn-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.fn-drop__line {
+  max-width: 40ch;
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+}
+
+.fn-drop__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.fn-drop__hint {
+  margin-top: var(--space-xs);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.fn-working {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-lg);
+  background: var(--color-scrim);
+}
+
+.fn-working p {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-4);
+  color: var(--color-ink);
+}
+
+/* ---------- Control strip ---------- */
+
+.fn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--space-xl);
+  row-gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.fn-seg {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fn-seg legend,
+.fn-stats dt {
+  padding: 0;
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  color: var(--color-muted);
+}
+
+.fn-seg__track {
+  display: flex;
+  padding: var(--space-3xs);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.fn-seg__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: 38px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-control);
+  color: var(--color-ink-2);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .fn-seg__item:hover { color: var(--color-ink); background: var(--color-paper-2); }
+}
+
+.fn-seg__item:active { background: var(--color-rule); }
+
+.fn-seg__item.is-selected {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 500;
+}
+
+.fn-seg__item:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.fn-note {
+  margin-top: var(--space-sm);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.fn-stats {
+  display: flex;
+  gap: var(--space-2xl);
+  margin: 0 0 0 var(--space-xl);
+}
+
+.fn-stats dd {
+  margin: 0;
+  min-width: 3.5rem;
+  font-size: 1.0625rem;
+  line-height: 44px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.fn-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-left: auto;
+  margin-top: var(--space-lg);
+}
+
+.fn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.fn-btn:hover { background: var(--color-paper-4); }
+.fn-btn:active { transform: translateY(1px); }
+
+.fn-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.fn-btn--primary {
+  min-width: 192px;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.fn-btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink)); }
+
+.fn-btn--primary:disabled {
+  border-color: var(--color-rule-2);
+  background: var(--color-paper-4);
+  color: var(--color-muted);
+  opacity: 0.8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.fn-btn--primary[aria-busy="true"] {
+  border-color: var(--color-accent);
+  background: color-mix(in oklab, var(--color-accent) 55%, var(--color-paper-2));
+  color: var(--color-accent-ink);
+  opacity: 1;
+  cursor: progress;
+}
+
+.fn-error {
+  flex-basis: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-hair) solid var(--color-error);
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+}
+
+/* ---------- Demo mode: sample rooms in the top bar ---------- */
+
+.fn-rooms {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.fn-rooms__label {
+  margin-right: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.fn-room {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 40px;
+  padding: var(--space-3xs) var(--space-sm) var(--space-3xs) var(--space-3xs);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.fn-room img {
+  width: 48px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.fn-room:hover { color: var(--color-ink); border-color: var(--color-ink-2); }
+.fn-room.is-selected { color: var(--color-ink); border-color: var(--color-accent); }
+.fn-room:disabled { cursor: progress; }
+.fn-room:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 60rem) {
+  .fn-stats { margin-left: 0; }
+  .fn-actions { margin-left: 0; margin-top: 0; flex-basis: 100%; }
+  .fn-actions .fn-btn { flex: 1; }
+}
+
+@media (max-width: 40rem) {
+  .fn-bar, .fn-main { padding-inline: var(--space-md); }
+  .fn-stage { height: auto; min-height: 14rem; }
+  .frame { width: 100%; height: auto; }
+  .fn-lighting, .fn-seg { width: 100%; }
+  .fn-seg__item { flex: 1; min-width: 0; padding: var(--space-2xs) var(--space-xs); font-size: 0.8125rem; line-height: 1.2; text-align: center; white-space: normal; }
+  .fn-bar h1 { white-space: nowrap; }
+  .fn-file { gap: var(--space-md); }
+  .fn-actions { flex-wrap: wrap; }
+  .fn-btn--primary { flex-basis: 100%; order: -1; }
+  .fn-bar { flex-wrap: wrap; padding-block: var(--space-sm); }
+  .fn-rooms__label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-btn, .fn-seg__item, .fn-link, .fn-stage, .fn-room { transition: none; }
+}
